@@ -148,9 +148,6 @@ Copy-Item -Recurse contest-coach "$env:USERPROFILE\.office-raccoon\agent\skills\
 ```text
 contest-coach/
 ├── SKILL.md                              # 技能指令：阶段路由、七个阶段、全程硬规则
-├── agents/
-│   ├── doubao.yaml                       # Agent 接口配置（display_name / short_description）
-│   └── openai.yaml
 ├── assets/                               # 六份产出模板
 │   ├── dossier-template.md               # 赛事档案
 │   ├── topic-record-template.md          # 选题记录（含点子池、加权总分）

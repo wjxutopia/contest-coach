@@ -1,7 +1,0 @@
-interface:
-  display_name: "赛事教练"
-  short_description: "赛事全周期指导：拆规则、定侧重、选题、排期、提交、路演、复盘"
-  default_prompt: "使用 $contest-coach 帮我拆解这个比赛并规划参赛：<比赛链接或文档>"
-
-policy:
-  allow_implicit_invocation: true
