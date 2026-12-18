@@ -63,25 +63,27 @@ Agent：按提交清单核对 7 项，其中 2 项缺失：
 
 纯 Markdown 技能，**复制目录即可**，无需安装依赖。
 
-把下面**整句话**发给你的 AI Agent（小浣熊 / Claude / 任何支持 Skill 的 Agent）：
+把下面**整句话**发给你的 AI Agent（Claude Code / Codex / 任何支持 Agent Skills 的 Agent）：
 
-> 请从 GitHub 安装 contest-coach 技能：克隆 https://github.com/wjxutopia/contest-coach ，把整个 `contest-coach` 目录复制到你的用户技能目录（例如 `~/.office-raccoon/agent/skills/`），并确认 `SKILL.md` 能被正常加载。
+> 请从 GitHub 安装 contest-coach 技能：克隆 https://github.com/wjxutopia/contest-coach ，把整个 `contest-coach` 目录复制到你的用户级 skills 目录（Claude Code 为 `~/.claude/skills/`），并确认 `SKILL.md` 能被正常加载。
 
 ### macOS / Linux
 
 ```bash
 git clone https://github.com/wjxutopia/contest-coach.git
-cp -r contest-coach ~/.office-raccoon/agent/skills/
+mkdir -p ~/.claude/skills            # Claude Code 用户级技能目录
+cp -r contest-coach ~/.claude/skills/
 ```
 
 ### Windows PowerShell
 
 ```powershell
 git clone https://github.com/wjxutopia/contest-coach.git
-Copy-Item -Recurse contest-coach "$env:USERPROFILE\.office-raccoon\agent\skills\contest-coach"
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+Copy-Item -Recurse contest-coach "$env:USERPROFILE\.claude\skills\contest-coach"
 ```
 
-> 💡 技能目录因 Agent 而异：把 `~/.office-raccoon/agent/skills/` 换成你自己的用户技能目录即可。
+> 💡 上面的路径以 Claude Code 为例；其他 Agent 换成各自的 skills 目录即可——Codex 为 `~/.agents/skills/`（以官方文档为准），Cursor、Gemini CLI 等类似。
 > 💡 目录名保持 `contest-coach`，与 `SKILL.md` 的 `name` 字段一致；装好后对 Agent 说「帮我看看这个比赛」即可触发。
 
 ---
